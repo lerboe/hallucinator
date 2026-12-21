@@ -46,7 +46,7 @@ runs:
   steps:
     - name: Restore query cache
       if: inputs.cache == 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .hallucinator-cache
         key: hallucinator-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
