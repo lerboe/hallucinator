@@ -5,7 +5,7 @@ Wraps hallucinator-cli (https://github.com/gianlucasb/hallucinator): installs
 the pinned release, runs it on one or more files, and reports the result in
 whatever CI it runs in (GitHub Actions, GitLab CI, or a plain terminal).
 
-Standard library only, so it runs on any image that has Python 3.9+.
+Standard library only, so it runs on any image that has Python 3.10+.
 
     hallucinator_ci.py check paper.bbl [more files...]   install, check, report
     hallucinator_ci.py report report.json [...]          report an existing run
