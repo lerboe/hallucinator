@@ -1,0 +1,51 @@
+name: Update hallucinator
+on:
+  schedule:
+    - cron: "17 6 * * 1"  # Mondays
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to pin (default latest)
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: bump
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: python3 hallucinator_ci.py bump ${VERSION:+--version "$VERSION"}
+      - name: Test new release
+        if: steps.bump.outputs.new
+        run: |
+          python3 -m unittest discover -s tests
+          python3 hallucinator_ci.py check tests/fixtures/sample.bbl --fail-on none
+      - name: Open pull request
+        if: steps.bump.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLD: ${{ steps.bump.outputs.old }}
+          NEW: ${{ steps.bump.outputs.new }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="update/hallucinator-$NEW"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            echo "$branch already exists."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "Update hallucinator-cli to $NEW"
+          git push origin "$branch"
+          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+            --title "Update hallucinator-cli to $NEW" \
+            --body "Pins hallucinator-cli $NEW (was $OLD). Checksums were verified against the release's sha256.sum and the downloaded assets; unit tests and a live smoke test passed.
+
+          Release notes: https://github.com/gianlucasb/hallucinator/releases/tag/$NEW"

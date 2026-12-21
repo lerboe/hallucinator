@@ -1,0 +1,396 @@
+[
+  {
+    "filename": "mixed.bbl",
+    "verdict": null,
+    "stats": {
+      "total": 6,
+      "verified": 1,
+      "not_found": 1,
+      "author_mismatch": 1,
+      "retracted": 1,
+      "skipped": 1,
+      "inconclusive": 1,
+      "problematic_pct": 50.0
+    },
+    "references": [
+      {
+        "index": 0,
+        "original_number": 1,
+        "title": "Attention is All you Need",
+        "raw_citation": "\\bibitem[Vaswani et~al\\mbox{.}(2017)]% {vaswani} \\bibfield{author}{\\bibinfo{person}{Ashish Vaswani}, \\bibinfo{person}{Noam Shazeer}, \\bibinfo{person}{Niki Parmar}, {and} \\bibinfo{person}{Illia Polosukhin}.} \\bibinfo{year}{2017}\\natexlab{}. \\newblock \\showarticletitle{Attention is All you Need}. In \\bibinfo{booktitle}{\\emph{Advances in Neural Information Processing Systems}}.",
+        "status": "verified",
+        "effective_status": "verified",
+        "url_check_skipped": false,
+        "inconclusive": false,
+        "fp_reason": null,
+        "source": "CrossRef",
+        "ref_authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar",
+          "Illia Polosukhin"
+        ],
+        "found_authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar",
+          "Jakob Uszkoreit",
+          "Llion Jones",
+          "Aidan N.Gomez",
+          "Lukasz Kaiser",
+          "Illia Polosukhin"
+        ],
+        "paper_url": "https://doi.org/10.65215/ysbyhc05",
+        "failed_dbs": [],
+        "doi_info": null,
+        "arxiv_info": null,
+        "retraction_info": null,
+        "db_results": [
+          {
+            "db": "Standards",
+            "status": "no_match",
+            "elapsed_ms": 0,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "ACL Anthology",
+            "status": "no_match",
+            "elapsed_ms": 41,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "arXiv",
+            "status": "no_match",
+            "elapsed_ms": 40,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "Open Library",
+            "status": "no_match",
+            "elapsed_ms": 175,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "PubMed",
+            "status": "no_match",
+            "elapsed_ms": 323,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "CrossRef",
+            "status": "match",
+            "elapsed_ms": 2716,
+            "authors": [
+              "Ashish Vaswani",
+              "Noam Shazeer",
+              "Niki Parmar",
+              "Jakob Uszkoreit",
+              "Llion Jones",
+              "Aidan N.Gomez",
+              "Lukasz Kaiser",
+              "Illia Polosukhin"
+            ],
+            "url": "https://doi.org/10.65215/ysbyhc05"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "original_number": 2,
+        "title": "Quantum Blockchain Firewalls for Sentient eBPF Hypervisors at Planetary Scale",
+        "raw_citation": "\\bibitem[Quibblesworth and Fizzlewick(2021)]% {fake} \\bibfield{author}{\\bibinfo{person}{Bartholomew Quibblesworth} {and} \\bibinfo{person}{Ermentrude Fizzlewick}.} \\bibinfo{year}{2021}\\natexlab{}. \\newblock \\showarticletitle{Quantum Blockchain Firewalls for Sentient eBPF Hypervisors at Planetary Scale}. In \\bibinfo{booktitle}{\\emph{Proceedings of the 99th Symposium on Imaginary Systems}}.",
+        "status": "not_found",
+        "effective_status": "not_found",
+        "url_check_skipped": false,
+        "inconclusive": false,
+        "fp_reason": null,
+        "source": null,
+        "ref_authors": [
+          "Bartholomew Quibblesworth",
+          "Ermentrude Fizzlewick"
+        ],
+        "found_authors": [],
+        "paper_url": null,
+        "failed_dbs": [],
+        "doi_info": null,
+        "arxiv_info": null,
+        "retraction_info": null,
+        "db_results": [
+          {
+            "db": "Standards",
+            "status": "no_match",
+            "elapsed_ms": 4,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "ACL Anthology",
+            "status": "no_match",
+            "elapsed_ms": 204,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "arXiv",
+            "status": "no_match",
+            "elapsed_ms": 366,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "Open Library",
+            "status": "no_match",
+            "elapsed_ms": 636,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "PubMed",
+            "status": "no_match",
+            "elapsed_ms": 2344,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "CrossRef",
+            "status": "no_match",
+            "elapsed_ms": 3291,
+            "authors": [],
+            "url": null
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "original_number": 3,
+        "title": "Deep Residual Learning for Image Recognition",
+        "raw_citation": "\\bibitem[Smith and Jones(2016)]% {mismatch} \\bibfield{author}{\\bibinfo{person}{Johnathan Smithers} {and} \\bibinfo{person}{Penelope Jonesworth}.} \\bibinfo{year}{2016}\\natexlab{}. \\newblock \\showarticletitle{Deep Residual Learning for Image Recognition}. In \\bibinfo{booktitle}{\\emph{CVPR}}.",
+        "status": "author_mismatch",
+        "effective_status": "author_mismatch",
+        "url_check_skipped": false,
+        "inconclusive": false,
+        "fp_reason": null,
+        "source": "CrossRef",
+        "ref_authors": [
+          "Johnathan Smithers",
+          "Penelope Jonesworth"
+        ],
+        "found_authors": [
+          "Kaiming He",
+          "Xiangyu Zhang",
+          "Shaoqing Ren",
+          "Jian Sun"
+        ],
+        "paper_url": "https://doi.org/10.1109/CVPR.2016.90",
+        "failed_dbs": [],
+        "doi_info": null,
+        "arxiv_info": null,
+        "retraction_info": null,
+        "db_results": [
+          {
+            "db": "Standards",
+            "status": "no_match",
+            "elapsed_ms": 0,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "ACL Anthology",
+            "status": "no_match",
+            "elapsed_ms": 41,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "arXiv",
+            "status": "no_match",
+            "elapsed_ms": 760,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "Open Library",
+            "status": "no_match",
+            "elapsed_ms": 158,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "PubMed",
+            "status": "no_match",
+            "elapsed_ms": 465,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "CrossRef",
+            "status": "author_mismatch",
+            "elapsed_ms": 2909,
+            "authors": [
+              "Kaiming He",
+              "Xiangyu Zhang",
+              "Shaoqing Ren",
+              "Jian Sun"
+            ],
+            "url": "https://doi.org/10.1109/cvpr.2016.90"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "original_number": 4,
+        "title": "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+        "raw_citation": "\\bibitem[Wakefield et~al\\mbox{.}(1998)]% {wakefield} \\bibfield{author}{\\bibinfo{person}{Andrew J. Wakefield}, \\bibinfo{person}{Simon H. Murch}, {and} \\bibinfo{person}{John A. Walker-Smith}.} \\bibinfo{year}{1998}\\natexlab{}. \\newblock \\showarticletitle{Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children}. \\bibinfo{journal}{\\emph{The Lancet}} \\bibinfo{volume}{351}, \\bibinfo{number}{9103} (\\bibinfo{year}{1998}), \\bibinfo{pages}{637--641}.",
+        "status": "verified",
+        "effective_status": "verified",
+        "url_check_skipped": false,
+        "inconclusive": false,
+        "fp_reason": null,
+        "source": "CrossRef",
+        "ref_authors": [
+          "Andrew J. Wakefield",
+          "Simon H. Murch",
+          "John A. Walker-Smith"
+        ],
+        "found_authors": [
+          "A.J Wakefield",
+          "S.H Murch",
+          "J.A Walker-Smith"
+        ],
+        "paper_url": "https://doi.org/10.1016/S0140-6736(97)11096-0",
+        "failed_dbs": [],
+        "doi_info": null,
+        "arxiv_info": null,
+        "retraction_info": {
+          "is_retracted": true,
+          "retraction_doi": "10.1016/S0140-6736(10)60175-4",
+          "retraction_type": "Retraction"
+        },
+        "db_results": [
+          {
+            "db": "Standards",
+            "status": "no_match",
+            "elapsed_ms": 0,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "ACL Anthology",
+            "status": "no_match",
+            "elapsed_ms": 40,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "arXiv",
+            "status": "no_match",
+            "elapsed_ms": 560,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "Open Library",
+            "status": "no_match",
+            "elapsed_ms": 217,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "PubMed",
+            "status": "author_mismatch",
+            "elapsed_ms": 2450,
+            "authors": [
+              "Sabra A",
+              "Bellanti JA",
+              "Col\u00f3n AR"
+            ],
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9683237/"
+          },
+          {
+            "db": "CrossRef",
+            "status": "author_mismatch",
+            "elapsed_ms": 3475,
+            "authors": [
+              "Aderbal Sabra",
+              "Joseph A Bellanti",
+              "Angel R Col\u00f3n"
+            ],
+            "url": "https://doi.org/10.1016/s0140-6736(05)77837-5"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "original_number": 5,
+        "title": "The BSD Packet Filter: A New Architecture for User-level Packet Capture",
+        "raw_citation": "\\bibitem[Quibblesworth and Fizzlewick(2021)]% {bpf} \\bibfield{author}{\\bibinfo{person}{Bartholomew Quibblesworth} {and} \\bibinfo{person}{Ermentrude Fizzlewick}.} \\bibinfo{year}{2021}\\natexlab{}. \\newblock \\showarticletitle{The BSD Packet Filter: A New Architecture for User-level Packet Capture}. In \\bibinfo{booktitle}{\\emph{Proceedings of the 99th Symposium on Imaginary Systems}}.",
+        "status": "inconclusive",
+        "effective_status": "inconclusive",
+        "url_check_skipped": false,
+        "inconclusive": true,
+        "fp_reason": null,
+        "source": null,
+        "ref_authors": [
+          "Steven McCanne",
+          "Van Jacobson"
+        ],
+        "found_authors": [],
+        "paper_url": null,
+        "failed_dbs": [
+          "Semantic Scholar",
+          "Europe PMC"
+        ],
+        "doi_info": null,
+        "arxiv_info": null,
+        "retraction_info": null,
+        "db_results": [
+          {
+            "db": "CrossRef",
+            "status": "no_match",
+            "elapsed_ms": 900,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "Semantic Scholar",
+            "status": "rate_limited",
+            "elapsed_ms": 2262,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "Europe PMC",
+            "status": "error",
+            "elapsed_ms": 10001,
+            "authors": [],
+            "url": null
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "original_number": 6,
+        "title": "",
+        "raw_citation": "",
+        "status": "skipped",
+        "effective_status": "skipped",
+        "skip_reason": "no_title",
+        "fp_reason": null,
+        "source": null,
+        "ref_authors": [],
+        "found_authors": [],
+        "paper_url": null,
+        "failed_dbs": [],
+        "doi_info": null,
+        "arxiv_info": null,
+        "retraction_info": null,
+        "db_results": []
+      }
+    ]
+  }
+]

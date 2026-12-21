@@ -1,0 +1,23 @@
+\begin{thebibliography}{4}
+
+\bibitem[Vaswani et~al\mbox{.}(2017)]%
+        {vaswani}
+\bibfield{author}{\bibinfo{person}{Ashish Vaswani}, \bibinfo{person}{Noam Shazeer}, \bibinfo{person}{Niki Parmar}, {and} \bibinfo{person}{Illia Polosukhin}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Attention is All you Need}. In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems}}.
+
+\bibitem[Quibblesworth and Fizzlewick(2021)]%
+        {fake}
+\bibfield{author}{\bibinfo{person}{Bartholomew Quibblesworth} {and} \bibinfo{person}{Ermentrude Fizzlewick}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Quantum Blockchain Firewalls for Sentient eBPF Hypervisors at Planetary Scale}. In \bibinfo{booktitle}{\emph{Proceedings of the 99th Symposium on Imaginary Systems}}.
+
+\bibitem[Smith and Jones(2016)]%
+        {mismatch}
+\bibfield{author}{\bibinfo{person}{Johnathan Smithers} {and} \bibinfo{person}{Penelope Jonesworth}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Deep Residual Learning for Image Recognition}. In \bibinfo{booktitle}{\emph{CVPR}}.
+
+\bibitem[Wakefield et~al\mbox{.}(1998)]%
+        {wakefield}
+\bibfield{author}{\bibinfo{person}{Andrew J. Wakefield}, \bibinfo{person}{Simon H. Murch}, {and} \bibinfo{person}{John A. Walker-Smith}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children}. \bibinfo{journal}{\emph{The Lancet}} \bibinfo{volume}{351}, \bibinfo{number}{9103} (\bibinfo{year}{1998}), \bibinfo{pages}{637--641}.
+
+\end{thebibliography}

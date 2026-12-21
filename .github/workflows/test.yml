@@ -1,0 +1,68 @@
+name: Test
+on:
+  push:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.x"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+
+  # Runs the action as a paper's workflow would, against live databases.
+  github-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          files: tests/fixtures/sample.bbl
+          fail-on: none   # live results vary; this only checks the plumbing
+          artifact-name: smoke-test-github
+      - name: Reports were written
+        run: |
+          for f in report.json report.txt summary.md junit.xml; do
+            test -s "hallucinator-report/$f" || { echo "missing $f"; exit 1; }
+          done
+          jq -e '.[0].stats.total == 4' hallucinator-report/report.json
+
+  # Runs the GitLab template's script in its image, as a GitLab runner would.
+  gitlab-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract job script
+        env:
+          # Test this commit's script, not the one on main.
+          HALLUCINATOR_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          HALLUCINATOR_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, shlex, yaml
+          job = yaml.safe_load(open("gitlab/hallucinator.yml"))[".hallucinator"]
+          variables = {**job["variables"],
+                       "HALLUCINATOR_REPO": os.environ["HALLUCINATOR_REPO"],
+                       "HALLUCINATOR_REF": os.environ["HALLUCINATOR_REF"],
+                       "HALLUCINATOR_FILES": "tests/fixtures/sample.bbl",
+                       "HALLUCINATOR_FAIL_ON": "none"}  # live results vary; this only checks the plumbing
+          with open("gitlab-job.sh", "w") as f:
+              f.write("set -eo pipefail\nexport GITLAB_CI=true\n")
+              f.writelines(f"export {k}={shlex.quote(str(v))}\n" for k, v in variables.items())
+              f.write("\n".join(job["script"]) + "\n")
+          with open("gitlab-image", "w") as f:
+              f.write(job["image"])
+          PY
+          cat gitlab-job.sh
+      - name: Run it in the template's image
+        run: |
+          docker run --rm -v "$PWD:/builds/project" -w /builds/project "$(cat gitlab-image)" bash gitlab-job.sh
+          test -s hallucinator-report/junit.xml

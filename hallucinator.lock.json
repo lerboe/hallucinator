@@ -1,0 +1,10 @@
+{
+  "repository": "gianlucasb/hallucinator",
+  "version": "v0.2.6",
+  "sha256": {
+    "hallucinator-cli-aarch64-apple-darwin.tar.xz": "5af1ccb90607775bd3057dbc6562b697c73955febcceed1f80ef3dd567af5464",
+    "hallucinator-cli-x86_64-apple-darwin.tar.xz": "d13dde08e834c1cfd532ed10e5a2ca1b5e37c0c7c9313abacd5d0fc2f690104a",
+    "hallucinator-cli-x86_64-pc-windows-msvc.zip": "5c91989ff04a086cbfd49c7a0782dadd74daf57b26dda8b20c211c61d58d7827",
+    "hallucinator-cli-x86_64-unknown-linux-gnu.tar.xz": "8ba49de1cd04ac96e55e2de6833096df3c8d20b627706a2364fff4fee34f3012"
+  }
+}

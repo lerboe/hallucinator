@@ -1,0 +1,104 @@
+[
+  {
+    "filename": "clean.bbl",
+    "verdict": null,
+    "stats": {
+      "total": 1,
+      "verified": 1,
+      "not_found": 0,
+      "author_mismatch": 0,
+      "retracted": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "problematic_pct": 0.0
+    },
+    "references": [
+      {
+        "index": 0,
+        "original_number": 1,
+        "title": "Attention is All you Need",
+        "raw_citation": "\\bibitem[Vaswani et~al\\mbox{.}(2017)]% {vaswani} \\bibfield{author}{\\bibinfo{person}{Ashish Vaswani}, \\bibinfo{person}{Noam Shazeer}, \\bibinfo{person}{Niki Parmar}, {and} \\bibinfo{person}{Illia Polosukhin}.} \\bibinfo{year}{2017}\\natexlab{}. \\newblock \\showarticletitle{Attention is All you Need}. In \\bibinfo{booktitle}{\\emph{Advances in Neural Information Processing Systems}}.",
+        "status": "verified",
+        "effective_status": "verified",
+        "url_check_skipped": false,
+        "inconclusive": false,
+        "fp_reason": null,
+        "source": "CrossRef",
+        "ref_authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar",
+          "Illia Polosukhin"
+        ],
+        "found_authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar",
+          "Jakob Uszkoreit",
+          "Llion Jones",
+          "Aidan N.Gomez",
+          "Lukasz Kaiser",
+          "Illia Polosukhin"
+        ],
+        "paper_url": "https://doi.org/10.65215/ysbyhc05",
+        "failed_dbs": [],
+        "doi_info": null,
+        "arxiv_info": null,
+        "retraction_info": null,
+        "db_results": [
+          {
+            "db": "Standards",
+            "status": "no_match",
+            "elapsed_ms": 0,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "ACL Anthology",
+            "status": "no_match",
+            "elapsed_ms": 41,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "arXiv",
+            "status": "no_match",
+            "elapsed_ms": 40,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "Open Library",
+            "status": "no_match",
+            "elapsed_ms": 175,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "PubMed",
+            "status": "no_match",
+            "elapsed_ms": 323,
+            "authors": [],
+            "url": null
+          },
+          {
+            "db": "CrossRef",
+            "status": "match",
+            "elapsed_ms": 2716,
+            "authors": [
+              "Ashish Vaswani",
+              "Noam Shazeer",
+              "Niki Parmar",
+              "Jakob Uszkoreit",
+              "Llion Jones",
+              "Aidan N.Gomez",
+              "Lukasz Kaiser",
+              "Illia Polosukhin"
+            ],
+            "url": "https://doi.org/10.65215/ysbyhc05"
+          }
+        ]
+      }
+    ]
+  }
+]

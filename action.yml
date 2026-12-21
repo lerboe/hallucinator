@@ -1,0 +1,79 @@
+name: Hallucinator reference check
+description: Check a paper's references for hallucinated, mis-attributed or retracted citations with hallucinator-cli.
+author: lerboe
+branding:
+  icon: book-open
+  color: purple
+
+inputs:
+  files:
+    description: Files to check (.bbl, .bib, .pdf or GROBID .xml), separated by spaces or newlines.
+    required: true
+  fail-on:
+    description: >-
+      Comma-separated statuses that fail the check. Add `inconclusive` to also
+      fail when databases could not be reached; `none` never fails.
+    default: not_found,author_mismatch,retracted
+  ignore:
+    description: >-
+      Citation keys that never fail the check, as glob patterns separated by
+      spaces, commas or newlines (e.g. `online_*`). They are still listed in the report.
+    default: ""
+  disable-dbs:
+    description: Comma-separated databases to skip (online DBLP is behind a bot wall). `none` enables all.
+    default: DBLP
+  args:
+    description: Extra arguments for `hallucinator-cli check`.
+    default: ""
+  openalex-key:
+    description: OpenAlex API key. Optional, but without it lookups rate-limit and come back inconclusive.
+    default: ""
+  s2-api-key:
+    description: Semantic Scholar API key. Optional, but without it lookups rate-limit and come back inconclusive.
+    default: ""
+  cache:
+    description: Keep hallucinator's query cache between runs.
+    default: "true"
+  artifact-name:
+    description: Name of the uploaded report artifact. Empty to skip the upload.
+    default: reference-check
+  output-dir:
+    description: Where to write report.json, report.txt, summary.md and junit.xml.
+    default: hallucinator-report
+
+runs:
+  using: composite
+  steps:
+    - name: Restore query cache
+      if: inputs.cache == 'true'
+      uses: actions/cache@v4
+      with:
+        path: .hallucinator-cache
+        key: hallucinator-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: hallucinator-${{ runner.os }}-
+
+    - name: Check references
+      shell: bash
+      env:
+        HALLUCINATOR_FILES: ${{ inputs.files }}
+        HALLUCINATOR_FAIL_ON: ${{ inputs.fail-on }}
+        HALLUCINATOR_IGNORE: ${{ inputs.ignore }}
+        HALLUCINATOR_DISABLE_DBS: ${{ inputs.disable-dbs }}
+        HALLUCINATOR_ARGS: ${{ inputs.args }}
+        HALLUCINATOR_OUTPUT_DIR: ${{ inputs.output-dir }}
+        HALLUCINATOR_CACHE_DIR: .hallucinator-cache
+        INPUT_OPENALEX_KEY: ${{ inputs.openalex-key }}
+        INPUT_S2_API_KEY: ${{ inputs.s2-api-key }}
+      run: |
+        # Inputs win over keys already set in the job's env.
+        export OPENALEX_KEY="${INPUT_OPENALEX_KEY:-${OPENALEX_KEY:-}}"
+        export S2_API_KEY="${INPUT_S2_API_KEY:-${S2_API_KEY:-}}"
+        python3 "$GITHUB_ACTION_PATH/hallucinator_ci.py" check
+
+    - name: Upload report
+      if: always() && inputs.artifact-name != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-dir }}
+        if-no-files-found: ignore

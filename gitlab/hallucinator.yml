@@ -1,0 +1,52 @@
+# Hallucinator reference check for GitLab CI.
+#
+#   include:
+#     - remote: https://raw.githubusercontent.com/lerboe/hallucinator/main/gitlab/hallucinator.yml
+#
+#   check_references:
+#     extends: .hallucinator
+#     needs: [build]                # the job that produces the .bbl
+#     variables:
+#       HALLUCINATOR_FILES: paper.bbl
+#
+# Set OPENALEX_KEY and S2_API_KEY as masked CI/CD variables to avoid rate
+# limits. See the README for all variables.
+
+.hallucinator:
+  image: python:3-slim
+  variables:
+    HALLUCINATOR_FILES: ""
+    HALLUCINATOR_FAIL_ON: not_found,author_mismatch,retracted
+    HALLUCINATOR_IGNORE: ""        # citation-key globs, e.g. "online_* smith2020"
+    HALLUCINATOR_DISABLE_DBS: DBLP
+    HALLUCINATOR_ARGS: ""
+    # Where the checking script is fetched from. Keep in step with the include above.
+    HALLUCINATOR_REPO: lerboe/hallucinator
+    HALLUCINATOR_REF: main
+  cache:
+    key: hallucinator
+    paths:
+      - .hallucinator-cache/
+    when: always
+  script:
+    # hallucinator-cli links against fontconfig, which slim images lack.
+    - |
+      if ! ldconfig -p | grep -q libfontconfig.so.1 && command -v apt-get >/dev/null; then
+        apt-get update -qq && apt-get install -y -qq --no-install-recommends libfontconfig1 >/dev/null
+      fi
+    - |
+      python3 - <<'PY'
+      import io, os, shutil, tarfile, urllib.request
+      url = "https://codeload.github.com/{HALLUCINATOR_REPO}/tar.gz/{HALLUCINATOR_REF}".format(**os.environ)
+      shutil.rmtree("/tmp/hallucinator-ci", ignore_errors=True)
+      with urllib.request.urlopen(url, timeout=60) as r:
+          tarfile.open(fileobj=io.BytesIO(r.read())).extractall("/tmp/hallucinator-ci", filter="data")
+      PY
+    - python3 /tmp/hallucinator-ci/*/hallucinator_ci.py check
+  artifacts:
+    when: always
+    expose_as: Reference check
+    paths:
+      - hallucinator-report/
+    reports:
+      junit: hallucinator-report/junit.xml
